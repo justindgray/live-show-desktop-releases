@@ -1,8 +1,8 @@
 # Live Show Desktop feature walkthrough
 
-Version 0.10.5 · December 2026
+Version 0.10.21 · December 2026
 
-Live Show Desktop is a Windows app for watching Whatnot live shows in a bigger, cleaner window, with clips, live card prices, chat announcements and giveaway alerts. This guide covers version 0.10.5.
+Live Show Desktop is a Windows app for watching Whatnot live shows in a bigger, cleaner window, with clips, live card prices, chat announcements and giveaway alerts. This guide covers version 0.10.21.
 
 It is an unofficial app, not made by Whatnot. It runs the real whatnot.com site inside its own window, so everything you can do on the website still works, and the app adds its tools around it. Giveaways are still entered in the Whatnot app on your phone: this app tells you when one is live.
 
@@ -17,7 +17,7 @@ Setup takes three short steps, and you sign in on Whatnot's own page, so the app
 
 Your sign-in is kept, so you only do this once. To go through it again, open **⚙ ▾ > Run setup again…** or the same button in Settings.
 
-Updates install themselves. The app checks when it starts and every few hours, downloads new versions in the background, and shows a **⟳ Restart to update** button in the toolbar. Click it when you're ready, or the update installs the next time you close the app.
+Updates install themselves. The app checks when it starts and every few hours, downloads new versions in the background, then a popup asks **Restart now** or **Later**. If you pick Later, the update installs the next time you close the app.
 
 ## Watching a show
 
@@ -69,7 +69,16 @@ The app reads the Pokémon card shown on the show's video, works out which card 
 - **Reply in chat with the prices automatically:** posts a found card's prices to the show's chat from your account, once per card. It only posts when it is sure which card it is.
 - **When the host says "Scan":** listens to the show's sound for the word "scan", then checks the card and posts its price. When it isn't sure, it shows the closest cards in the corner instead of posting.
 
-**More than one version.** Many cards come in several versions, such as normal, reverse holo, holo, or a Poké Ball or Master Ball pattern, each with its own price. The price box lists every version with its own price and its own **Post this version** button, plus **Post all versions**. The app can't yet tell from the video which version is being shown, so it never posts one by itself: you pick it.
+**More than one version.** Many cards come in several versions, such as normal, reverse holo, holo, or a Poké Ball or Master Ball pattern, each with its own price. The price box lists every version with its own price and its own **Post this version** button, plus **Post all versions**.
+
+- **Pattern versions are spotted from the video.** For Poké Ball, Master Ball and other pattern printings, the app compares the video with each version's picture and marks the one it sees with ★. "Scan" and automatic replies then post only that version's price. When it isn't sure, nothing is starred and you pick.
+- **Plain and reverse holo can't be told apart yet,** so both stay listed for you to pick.
+- **A regular card and its Illustration rare** are told apart by picture.
+- **More cards:** Trainer Gallery, Galarian Gallery and other subset cards are priced too, and older printings the catalog leaves out are added to the list.
+
+**"Scan" details.** Said while a check is already running, it posts what that check finds. If it can't read a card right then, it uses the card found in the last 15 seconds. It follows the **How sure before replying** setting (see Spoken phrases).
+
+**If cards stop being found** after a long show: older versions ran out of memory after 15 to 60 minutes. From 0.10.21 the card reader stays working, and restarts itself if it ever gets stuck.
 
 **How it reads the card.** It uses the name, HP, attacks, and the card number at the bottom left when the picture is sharp. The video is read on your computer, and only the card's name and number go out to the price services.
 
@@ -77,6 +86,7 @@ The app reads the Pokémon card shown on the show's video, works out which card 
 
 | Key | What it adds |
 | --- | --- |
+| PokeInvest key (free) | Sold prices for the recognized version, raw and PSA 10 (medians), next to TCGplayer's price. The price box says why when they're missing (no key, daily limit reached, or no recent sales) |
 | TCG API key (tcgapi.dev) | eBay sold prices, raw and PSA 10, last sale and averages. eBay prices need its paid Pro plan; without it you still get the TCGplayer market price |
 | eBay developer keys (developer.ebay.com, free) | What Chinese cards are listed for right now, raw and PSA 10. These are asking prices, not sold prices |
 | PikaQian key (pikaqian.com) | Names the exact Simplified Chinese card and links to its prices. Prices in the app need its Hobby plan (raw) or Pro plan (PSA 10) |
@@ -97,7 +107,9 @@ Each one has its own on/off switch, ↑ ↓ to reorder, **Post now**, and ✕ to
 
 **Posting.** **Post automatically** (in Settings or 📣 ▾) turns the triggers on. Several messages on the same trigger take turns. Posts are at least 15 seconds apart, never while you're typing in chat, and never while an announcement is already showing. To post one by hand, pick it from **📣 ▾** while a show is open.
 
-**Spoken phrases.** Turn on **Listen for spoken phrases** to post the announcements set to **When I hear a phrase**, even with Post automatically off. **Listen to** picks **The show** (hears the host) or **My microphone** (hears you). Separate several phrases with commas. A drawn-out sound such as "ehhh" or "ahhh" counts only when it is held. Settings shows what it is doing and the last thing it heard.
+**Spoken phrases.** Turn on **Listen for spoken phrases** to post the announcements set to **When I hear a phrase**, even with Post automatically off. **Listen to** picks **The show** (hears the host) or **My microphone** (hears you). Separate several phrases with commas. A drawn-out sound such as "ehhh" or "ahhh" counts only when it is held, and stretched words like "thaaaat" don't count. If one thing the host says holds several of your phrases, each one gets its reply. Settings shows what it is doing and the last thing it heard.
+
+**Fewer false replies.** **How sure before replying** (Relaxed, Normal or Strict; Normal by default) sets how close a match must be. Stricter skips more misheard words from music or chatter, but may miss a quiet or fast one. A phrase must also show up in a full transcript of what was said, and a reply that would go out more than 10 seconds late is dropped instead.
 
 The speech recognizer runs inside the app and listens only for your phrases. Nothing is recorded or sent anywhere. It only knows English dictionary words, so for slang write a sound-alike next to it, for example "choppas, choppers".
 
@@ -123,13 +135,14 @@ When the clip is ready, a card pops up with:
 
 ## Settings and help
 
-Every option lives in **⚙ ▾ > Settings…**, grouped as Layout & video, Chat, Clips, Giveaways, Card prices, Announcements, Behavior, and Setup & help. The quick ones (theater mode, pop-out chat, chat text size, chat style, dark chat, full screen) are also right in the ⚙ ▾ menu.
+Every option lives in **⚙ ▾ > Settings…**, in tabs: **Show & chat**, **Card prices**, **Announcements**, **Giveaways**, **Clips** and **Help**. Settings remembers the last tab you used, and the menus open the right one. The quick ones (theater mode, pop-out chat, chat text size, chat style, dark chat, full screen) are also right in the ⚙ ▾ menu.
 
-Under **Setup & help**:
+Under **Help**:
 
 - **Run setup again:** the welcome and website sign-in steps.
-- **Report a problem:** saves a small zip to your Desktop with the app's log, version and PC info, and no sign-ins or codes. Send that zip along when you report a problem.
-- **Diagnostics log:** opens the log folder. The log stays on your computer.
+- **Report a problem:** opens a short form. Optionally write what went wrong, then click **Send report**: it goes straight to the developer with the app's log, version and PC info, and no sign-ins, passwords or codes. You get a report code back. **Save to Desktop instead** saves the same thing as a zip.
+- **Send error reports automatically:** on by default. When the app notices a problem itself, such as a crash or the card reader failing, it sends a report on its own (at most once every 6 hours for each kind). Turn it off here if you'd rather not.
+- **Diagnostics log:** opens the log folder. The log leaves your computer only in a report.
 - **Version:** shows which version you have.
 
 If you used a version before 0.10.0, Settings may offer to remove the old virtual phone files, which take several GB and aren't used any more.
@@ -138,7 +151,7 @@ If you used a version before 0.10.0, Settings may offer to remove the old virtua
 
 - **Giveaways are alert-only.** The app can't enter them; enter in the Whatnot app on your phone.
 - **Card prices are TCGplayer market prices,** not eBay sales. eBay sold prices need a paid TCG API Pro key.
-- **Card versions aren't recognized from the video yet.** Every version is listed with its own price, and you pick the one to post.
+- **Plain vs reverse holo isn't recognized from the video yet.** Pattern versions (Poké Ball, Master Ball) are; for the rest, every version is listed with its own price and you pick.
 - **Card reading needs a clear view.** A blurry or partly hidden card may give a few close matches instead of one answer, and nothing is posted then.
 - **Spoken phrases only know English dictionary words.** Write a sound-alike for slang, such as "choppas, choppers".
 - **Windows only, and unsigned.** SmartScreen may warn on install.
