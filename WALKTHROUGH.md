@@ -1,8 +1,8 @@
 # Live Show Desktop feature walkthrough
 
-Version 0.10.21 · December 2026
+Version 0.10.25 · December 2026
 
-Live Show Desktop is a Windows app for watching Whatnot live shows in a bigger, cleaner window, with clips, live card prices, chat announcements and giveaway alerts. This guide covers version 0.10.21.
+Live Show Desktop is a Windows app for watching Whatnot live shows in a bigger, cleaner window, with clips, live card prices, chat announcements and giveaway alerts. This guide covers version 0.10.25.
 
 It is an unofficial app, not made by Whatnot. It runs the real whatnot.com site inside its own window, so everything you can do on the website still works, and the app adds its tools around it. Giveaways are still entered in the Whatnot app on your phone: this app tells you when one is live.
 
@@ -17,7 +17,7 @@ Setup takes three short steps, and you sign in on Whatnot's own page, so the app
 
 Your sign-in is kept, so you only do this once. To go through it again, open **⚙ ▾ > Run setup again…** or the same button in Settings.
 
-Updates install themselves. The app checks when it starts and every few hours, downloads new versions in the background, then a popup asks **Restart now** or **Later**. If you pick Later, the update installs the next time you close the app.
+Updates install themselves. The app checks when it starts and every few hours, downloads new versions in the background, then a popup asks **Restart now** or **Later**. If you pick Later, the update installs the next time you close the app. To check right away, use **Check for updates** in **Settings > Help**.
 
 ## Watching a show
 
@@ -36,6 +36,7 @@ Open any live show and the video takes all the spare room, with the toolbar alon
 | Chat | Shows or hides chat |
 | A− / A+ | Smaller or bigger chat text |
 | ⛶ | Full screen (or press F11; Esc leaves it) |
+| ⊞ Multiview | Watches two open shows at once (see Multiview) |
 | ⚙ ▾ | All options and Settings |
 
 The switched-on 📣 and 💲 buttons turn yellow, and their label says what is on, such as **Auto: On** or **Prices: Auto + chat**.
@@ -45,6 +46,22 @@ The switched-on 📣 and 💲 buttons turn yellow, and their label says what is 
 **For moderators.** In Settings, **Hide muted messages** hides the messages Whatnot marks in red (they still show in the Muted tab), and **Hide moderator-only messages** hides the ones with a dashed outline. Both change only your own view.
 
 **Auto "Let's Go"** closes the site's Welcome dialog when a show opens. It is on by default.
+
+## Multiview: two shows at once
+
+Multiview puts two live shows on screen together, each with its own chat and sound.
+
+1. Open two shows in tabs.
+2. Click **⊞ Multiview**. The shows sit side by side on a wide window and stacked on a tall one.
+3. Drag the bar between them to give one more room. The **⊞** menu changes the layout and swaps the two shows.
+
+**Each show has its own chat:** beside the video when there's room, under it in tall narrow spaces, and over the video when space is tight. Each show also has its own chat text size and its own **Theater**, **Shop** and **Chat** buttons.
+
+**The active show.** Click a show to make it active; it gets a yellow frame. **✂ Clip**, **📣**, **🏆**, **💲** and spoken phrases work on the active show. Nothing switches it by itself.
+
+**Sound.** Each show has its own volume slider, and the active show is louder by default. The **⊞** menu offers **Follow the action** (the louder show is turned up) or **Both the same**, and sets how quiet the other show gets.
+
+**Pop a show out.** **⧉** on a show's bar opens it in its own window that you can resize and that stays on top of other windows (**📌** turns that off). Its chat fits the window, and you can type in it. **Make this the active show** on its bar points the toolbar buttons at it. Closing the window puts the show back next to the other one.
 
 ## Giveaways
 
@@ -80,7 +97,9 @@ The app reads the Pokémon card shown on the show's video, works out which card 
 
 **If cards stop being found** after a long show: older versions ran out of memory after 15 to 60 minutes. From 0.10.21 the card reader stays working, and restarts itself if it ever gets stuck.
 
-**How it reads the card.** It uses the name, HP, attacks, and the card number at the bottom left when the picture is sharp. The video is read on your computer, and only the card's name and number go out to the price services.
+**How it reads the card.** It looks at the card's picture as well as its text: the name, HP, attacks, and the card number at the bottom left when the picture is sharp. The video is read on your computer, and only the card's name and number go out to the price services.
+
+**Pack openings.** Reading the picture finds cards more often, especially when cards are flipped by quickly in a pack opening. A card the picture is sure of is shown even if it's gone before the app would normally settle on it, and cards from the set already seen in the show are preferred. Packs and cards sitting in the background are ignored. This happens by itself; there is nothing to switch on.
 
 **Optional price keys,** under Settings, each kept on your computer only:
 
@@ -144,6 +163,7 @@ Under **Help**:
 - **Send error reports automatically:** on by default. When the app notices a problem itself, such as a crash or the card reader failing, it sends a report on its own (at most once every 6 hours for each kind). Turn it off here if you'd rather not.
 - **Diagnostics log:** opens the log folder. The log leaves your computer only in a report.
 - **Version:** shows which version you have.
+- **Check for updates:** looks for a new version now. When one is downloaded, **Restart now** installs it.
 
 If you used a version before 0.10.0, Settings may offer to remove the old virtual phone files, which take several GB and aren't used any more.
 
