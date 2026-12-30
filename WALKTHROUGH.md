@@ -1,8 +1,8 @@
 # Live Show Desktop feature walkthrough
 
-Version 0.10.25 · December 2026
+Version 0.10.30 · December 2026
 
-Live Show Desktop is a Windows app for watching Whatnot live shows in a bigger, cleaner window, with clips, live card prices, chat announcements and giveaway alerts. This guide covers version 0.10.25.
+Live Show Desktop is a Windows app for watching Whatnot live shows in a bigger, cleaner window, with clips, live card prices, chat announcements and giveaway alerts. This guide covers version 0.10.30.
 
 It is an unofficial app, not made by Whatnot. It runs the real whatnot.com site inside its own window, so everything you can do on the website still works, and the app adds its tools around it. Giveaways are still entered in the Whatnot app on your phone: this app tells you when one is live.
 
@@ -17,7 +17,7 @@ Setup takes three short steps, and you sign in on Whatnot's own page, so the app
 
 Your sign-in is kept, so you only do this once. To go through it again, open **⚙ ▾ > Run setup again…** or the same button in Settings.
 
-Updates install themselves. The app checks when it starts and every few hours, downloads new versions in the background, then a popup asks **Restart now** or **Later**. If you pick Later, the update installs the next time you close the app. To check right away, use **Check for updates** in **Settings > Help**.
+Updates install themselves. The app checks when it starts, every 30 minutes, and whenever you come back to its window. It downloads new versions in the background, and the toolbar shows while one is downloading. Then a popup asks **Restart now** or **Later**. If you pick Later, the update installs the next time you close the app. To check right away, use **Check for updates** in **Settings > Help**.
 
 ## Watching a show
 
@@ -61,7 +61,7 @@ Multiview puts two live shows on screen together, each with its own chat and sou
 
 **Sound.** Each show has its own volume slider, and the active show is louder by default. The **⊞** menu offers **Follow the action** (the louder show is turned up) or **Both the same**, and sets how quiet the other show gets.
 
-**Pop a show out.** **⧉** on a show's bar opens it in its own window that you can resize and that stays on top of other windows (**📌** turns that off). Its chat fits the window, and you can type in it. **Make this the active show** on its bar points the toolbar buttons at it. Closing the window puts the show back next to the other one.
+**Pop a show out.** **⧉** on a show's bar opens it in its own window that you can resize and that stays on top of other windows (**📌** turns that off). Its chat fits the window, and you can type in it. To make it the active show, click its video (that also turns it up) or **Make this the active show** on its bar. Clicking or typing in its chat doesn't switch it. Closing the window puts the show back next to the other one.
 
 ## Giveaways
 
@@ -131,6 +131,8 @@ Each one has its own on/off switch, ↑ ↓ to reorder, **Post now**, and ✕ to
 **Fewer false replies.** **How sure before replying** (Relaxed, Normal or Strict; Normal by default) sets how close a match must be. Stricter skips more misheard words from music or chatter, but may miss a quiet or fast one. A phrase must also show up in a full transcript of what was said, and a reply that would go out more than 10 seconds late is dropped instead.
 
 The speech recognizer runs inside the app and listens only for your phrases. Nothing is recorded or sent anywhere. It only knows English dictionary words, so for slang write a sound-alike next to it, for example "choppas, choppers".
+
+**Raids.** Under **Settings > Announcements > Raids**, **Announce raids** posts a message to the show's chat from your account when another host raids the show. The basic message is `/announce Follow @{raider} for the raid!!`, using the raider's name from the chat. Change it to anything you like: write `{raider}` for the raider's name and `{party}` for how many people came with them, and **Reset** puts the basic message back. It's off until you turn it on, and it works separately from Post automatically. Each raider is announced once, and with two shows open the message goes only to the show that was raided. If another announcement is still pinned, it waits for that one to go away.
 
 ## Clips
 
