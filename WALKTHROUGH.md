@@ -106,6 +106,7 @@ The app reads the Pokémon card shown on the show's video, works out which card 
 | Key | What it adds |
 | --- | --- |
 | PokeInvest key (free) | Sold prices for the recognized version, raw and PSA 10 (medians), next to TCGplayer's price. The price box says why when they're missing (no key, daily limit reached, or no recent sales) |
+| CompSniper key (compsniper.com, free) | eBay sold prices for graded slabs, PSA 10 and PSA 9: the median of the latest sales, how many, and the last sale. Chat replies use its PSA 10 price. A free account gives 100 lookups a month and each new card uses 2; a card is remembered for 6 hours. Saving the key switches it on (added in 0.10.38) |
 | TCG API key (tcgapi.dev) | eBay sold prices, raw and PSA 10, last sale and averages. eBay prices need its paid Pro plan; without it you still get the TCGplayer market price |
 | eBay developer keys (developer.ebay.com, free) | What Chinese cards are listed for right now, raw and PSA 10. These are asking prices, not sold prices |
 | PikaQian key (pikaqian.com) | Names the exact Simplified Chinese card and links to its prices. Prices in the app need its Hobby plan (raw) or Pro plan (PSA 10) |
@@ -172,7 +173,7 @@ If you used a version before 0.10.0, Settings may offer to remove the old virtua
 ## Known limits
 
 - **Giveaways are alert-only.** The app can't enter them; enter in the Whatnot app on your phone.
-- **Card prices are TCGplayer market prices,** not eBay sales. eBay sold prices need a paid TCG API Pro key.
+- **Raw card prices are TCGplayer market prices,** not eBay sales. eBay sold prices for raw cards need a paid TCG API Pro key; graded (PSA 10 and PSA 9) eBay sold prices come from your own free CompSniper key.
 - **Plain vs reverse holo isn't recognized from the video yet.** Pattern versions (Poké Ball, Master Ball) are; for the rest, every version is listed with its own price and you pick.
 - **Card reading needs a clear view.** A blurry or partly hidden card may give a few close matches instead of one answer, and nothing is posted then.
 - **Spoken phrases only know English dictionary words.** Write a sound-alike for slang, such as "choppas, choppers".
